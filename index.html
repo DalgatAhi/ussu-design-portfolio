@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Далгат · ussu — моушн, AI-видео и графический дизайн</title>
+<meta name="description" content="AI-ролики, 3D и моушн для рекламы и приложений. Графический и веб-дизайн.">
+<meta property="og:title" content="Далгат · ussu — моушн, AI-видео и дизайн">
+<meta property="og:description" content="AI-ролики, 3D и моушн для рекламы и приложений. Графический и веб-дизайн.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ussu-design-portfolio-github.vercel.app/video/showreel.jpg">
 <script src="./support.js"></script>
 </head>
 <body>
@@ -57,6 +63,15 @@ body{margin:0;background:#efece3}
 .lb-btn{cursor:pointer;border:1px solid rgba(239,236,227,.24);background:rgba(24,22,19,.62);color:#efece3;backdrop-filter:blur(14px);transition:.25s}
 .lb-btn:hover{background:#efece3;color:#181613}
 @media(max-width:560px){[data-mobilehide]{display:none}}
+.vcard{cursor:pointer;display:block;width:100%;text-align:left;background:none;border:0;padding:0;color:#181613;font-family:inherit}
+.vbox{position:relative;overflow:hidden;aspect-ratio:16/9;background:#0b0b0c;border:1px solid #d8d3c6}
+.vbox video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.vplay{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:9px;background:#efece3;color:#181613;border-radius:100px;padding:10px 17px;font-size:13px;font-weight:600;transition:.25s}
+.vcard:hover .vplay{background:#e1452a;color:#efece3}
+.vcard:focus-visible{outline:2px solid #e1452a;outline-offset:4px}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,3vw,44px) clamp(14px,1.8vw,26px)}
+.vfirst{grid-column:1/-1}
+@media(max-width:820px){.vgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </helmet>
 <div style="background:#efece3;color:#181613;font-family:'Onest',system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden;{{ rootStyle }}">
@@ -67,6 +82,7 @@ body{margin:0;background:#efece3}
     <span class="mono" style="font-size:11px;color:#e1452a;letter-spacing:.05em">®studio</span>
   </button>
   <nav class="nav-d" style="align-items:center;gap:30px">
+    <button class="nlink {{ videoCls }}" onClick="{{ goVideo }}" style="background:none;border:0;cursor:pointer;color:inherit;font-size:14px;font-weight:500">{{ t.nav.video }}</button>
     <button class="nlink {{ workCls }}" onClick="{{ goWork }}" style="background:none;border:0;cursor:pointer;color:inherit;font-size:14px;font-weight:500">{{ t.nav.work }}</button>
     <button class="nlink {{ siteCls }}" onClick="{{ goSite }}" style="background:none;border:0;cursor:pointer;color:inherit;font-size:14px;font-weight:500">{{ t.nav.sites }}</button>
     <button class="nlink {{ aboutCls }}" onClick="{{ goAbout }}" style="background:none;border:0;cursor:pointer;color:inherit;font-size:14px;font-weight:500">{{ t.nav.about }}</button>
@@ -90,6 +106,7 @@ body{margin:0;background:#efece3}
       <button onClick="{{ toggleMenu }}" style="background:none;border:0;color:#181613;font-size:32px;cursor:pointer;line-height:1">×</button>
     </div>
     <div style="display:flex;flex-direction:column;gap:4px;margin:auto 0">
+      <button onClick="{{ goVideo }}" class="mlink serif" style="text-align:left;background:none;border:0;cursor:pointer;color:#181613;font-weight:700;font-size:15vw;letter-spacing:-.02em;line-height:1.04;transition:color .25s">{{ t.nav.video }}</button>
       <button onClick="{{ goWork }}" class="mlink serif" style="text-align:left;background:none;border:0;cursor:pointer;color:#181613;font-weight:700;font-size:15vw;letter-spacing:-.02em;line-height:1.04;transition:color .25s">{{ t.nav.work }}</button>
       <button onClick="{{ goSite }}" class="mlink serif" style="text-align:left;background:none;border:0;cursor:pointer;color:#181613;font-weight:700;font-size:15vw;letter-spacing:-.02em;line-height:1.04;transition:color .25s">{{ t.nav.sites }}</button>
       <button onClick="{{ goAbout }}" class="mlink serif" style="text-align:left;background:none;border:0;cursor:pointer;color:#181613;font-weight:700;font-size:15vw;letter-spacing:-.02em;line-height:1.04;transition:color .25s">{{ t.nav.about }}</button>
@@ -109,6 +126,13 @@ body{margin:0;background:#efece3}
     <img src="{{ lbImg }}" alt="{{ lbTitle }}" style="display:block;max-width:min(94vw,1500px);max-height:86vh;width:auto;height:auto;object-fit:contain;box-shadow:0 30px 90px rgba(0,0,0,.45)">
     <button class="lb-btn" onClick="{{ nextLightbox }}" aria-label="Next image" style="position:absolute;right:clamp(14px,2vw,28px);top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;font-size:26px;line-height:1">→</button>
     <div class="mono" style="position:absolute;left:clamp(18px,3vw,42px);bottom:clamp(16px,2vw,30px);color:#efece3;font-size:12px;letter-spacing:.06em">{{ lbTitle }} · {{ lbCounter }}</div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ vOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-modal="true" aria-label="{{ vTitle }}" style="position:fixed;inset:0;z-index:95;background:rgba(8,7,6,.95);display:flex;align-items:center;justify-content:center;padding:clamp(12px,4vw,48px)">
+    <button class="lb-btn" onClick="{{ closeVideo }}" aria-label="{{ t.video.close }}" style="position:absolute;z-index:2;top:clamp(14px,2vw,28px);right:clamp(14px,2vw,28px);width:44px;height:44px;border-radius:50%;font-size:28px;line-height:1">×</button>
+    <video src="{{ vSrc }}" poster="{{ vPoster }}" controls="{{ yes }}" autoPlay="{{ yes }}" muted="{{ yes }}" playsInline="{{ yes }}" style="display:block;width:min(100%,calc(84vh*16/9));max-height:84vh;background:#000"></video>
   </div>
 </sc-if>
 
@@ -180,8 +204,8 @@ body{margin:0;background:#efece3}
   <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-top:clamp(24px,3.5vw,48px)">
     <p style="max-width:500px;margin:0;font-size:clamp(15px,1.5vw,19px);line-height:1.55;color:#48433a">{{ t.hero.sub }}</p>
     <div style="display:flex;gap:12px;flex-wrap:wrap">
-      <button onClick="{{ goWork }}" style="cursor:pointer;border:0;background:#181613;color:#efece3;font-weight:600;font-size:15px;padding:15px 26px;border-radius:100px">{{ t.hero.cta1 }} →</button>
-      <button onClick="{{ goSite }}" style="cursor:pointer;display:inline-flex;align-items:center;background:none;border:1px solid #18161333;color:#181613;font-weight:600;font-size:15px;padding:15px 26px;border-radius:100px">{{ t.hero.cta2 }}</button>
+      <button onClick="{{ goVideo }}" style="cursor:pointer;border:0;background:#181613;color:#efece3;font-weight:600;font-size:15px;padding:15px 26px;border-radius:100px">{{ t.hero.cta1 }} →</button>
+      <button onClick="{{ goWork }}" style="cursor:pointer;display:inline-flex;align-items:center;background:none;border:1px solid #18161333;color:#181613;font-weight:600;font-size:15px;padding:15px 26px;border-radius:100px">{{ t.hero.cta2 }}</button>
     </div>
   </div>
   <div style="margin-top:clamp(30px,4.5vw,60px);border-top:1px solid #1816131f;border-bottom:1px solid #1816131f;overflow:hidden;padding:14px 0">
@@ -197,6 +221,28 @@ body{margin:0;background:#efece3}
         </sc-for>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- video -->
+<section style="padding:clamp(50px,7vw,104px) clamp(20px,5vw,72px) clamp(20px,3vw,40px);max-width:1500px;margin:0 auto">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:clamp(22px,3vw,40px)">
+    <h2 class="serif" style="margin:0;font-weight:800;font-size:clamp(34px,6vw,92px);line-height:.94;letter-spacing:-.02em">{{ t.video.title }} <span style="font-style:italic;font-weight:500;color:#e1452a">{{ t.video.title2 }}</span></h2>
+  </div>
+  <div class="vgrid">
+    <sc-for list="{{ videos }}" as="v" hint-placeholder-count="3">
+      <button class="vcard {{ v.cls }}" onClick="{{ v.open }}">
+        <div class="vbox">
+          <video src="{{ v.preview }}" poster="{{ v.poster }}" autoPlay="{{ yes }}" muted="{{ yes }}" loop="{{ yes }}" playsInline="{{ yes }}" preload="metadata" aria-hidden="true"></video>
+          <span class="vplay">▶ {{ t.video.play }} · {{ v.dur }}</span>
+        </div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px">
+          <h3 class="serif" style="margin:0;font-weight:700;font-size:clamp(20px,2.4vw,32px);line-height:1.1">{{ v.title }}</h3>
+          <span class="mono" style="font-size:11px;color:#6a6457">{{ v.cat }}</span>
+        </div>
+        <p style="margin:8px 0 0;max-width:620px;font-size:15px;line-height:1.55;color:#48433a">{{ v.desc }}</p>
+      </button>
+    </sc-for>
   </div>
 </section>
 
@@ -326,6 +372,31 @@ body{margin:0;background:#efece3}
 </main>
 </sc-if>
 
+<!-- ===== VIDEO ===== -->
+<sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}">
+<main key="{{ pageKey }}" data-screen-label="Video" style="animation:pagein .4s forwards">
+<section style="padding:clamp(36px,5vw,72px) clamp(20px,5vw,72px) clamp(20px,3vw,40px);max-width:1500px;margin:0 auto">
+  <h1 class="serif" style="margin:0 0 clamp(12px,1.6vw,20px);font-weight:800;font-size:clamp(40px,8vw,120px);line-height:.92;letter-spacing:-.025em">{{ t.video.title }} <span style="font-style:italic;font-weight:500;color:#e1452a">{{ t.video.title2 }}</span></h1>
+  <p style="margin:0 0 clamp(30px,4vw,52px);max-width:620px;font-size:clamp(15px,1.4vw,18px);line-height:1.6;color:#48433a">{{ t.video.intro }}</p>
+  <div class="vgrid">
+    <sc-for list="{{ videos }}" as="v" hint-placeholder-count="3">
+      <button class="vcard {{ v.cls }}" onClick="{{ v.open }}">
+        <div class="vbox">
+          <video src="{{ v.preview }}" poster="{{ v.poster }}" autoPlay="{{ yes }}" muted="{{ yes }}" loop="{{ yes }}" playsInline="{{ yes }}" preload="metadata" aria-hidden="true"></video>
+          <span class="vplay">▶ {{ t.video.play }} · {{ v.dur }}</span>
+        </div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px">
+          <h3 class="serif" style="margin:0;font-weight:700;font-size:clamp(20px,2.4vw,32px);line-height:1.1">{{ v.title }}</h3>
+          <span class="mono" style="font-size:11px;color:#6a6457">{{ v.cat }}</span>
+        </div>
+        <p style="margin:8px 0 0;max-width:620px;font-size:15px;line-height:1.55;color:#48433a">{{ v.desc }}</p>
+      </button>
+    </sc-for>
+  </div>
+</section>
+</main>
+</sc-if>
+
 <!-- ===== SITES ===== -->
 <sc-if value="{{ isSite }}" hint-placeholder-val="{{ false }}">
 <main key="{{ pageKey }}" data-screen-label="Sites" style="animation:pagein .4s forwards">
@@ -448,14 +519,15 @@ const CONTENT = {
   ru: {
     menu: 'Меню',
     cs: { back: 'Все работы', overview: 'О проекте', role: 'Роль', year: 'Год', cat: 'Категория', scope: 'Состав работ', gallery: 'Галерея носителей', next: 'Следующая работа' },
-    nav: { work: 'Работы', posters: 'Постеры', sites: 'Сайты', cards: 'Инфографика', about: 'О себе', contact: 'Связаться' },
+    nav: { video: 'Видео', work: 'Работы', posters: 'Постеры', sites: 'Сайты', cards: 'Инфографика', about: 'О себе', contact: 'Связаться' },
     hero: {
-      kicker: 'ussu® — графический и веб-дизайн', loc: 'Россия · работаю удалённо', avail: 'Открыт к проектам',
+      kicker: 'ussu® — моушн, AI-видео и графический дизайн', loc: 'Грузия · работаю удалённо', avail: 'Открыт к проектам',
       l1: 'Дизайн,', l2: 'который', l2b: 'цепляет', l3: 'с первого взгляда',
-      sub: 'Мультидисциплинарный дизайнер. Бренды, постеры, айдентика, наружная реклама, инфографика и сайты, которые работают и запоминаются.',
-      cta1: 'Смотреть работы', cta2: 'Сайты и лендинги'
+      sub: 'Моушн- и графический дизайнер. AI-ролики, 3D, бренды, постеры, айдентика, наружная реклама, инфографика и сайты, которые работают и запоминаются.',
+      cta1: 'Смотреть видео', cta2: 'Графика'
     },
-    marquee: ['Брендинг', 'Постеры', 'Веб-дизайн', 'Логотипы', 'Айдентика', 'Инфографика'],
+    marquee: ['Моушн', 'AI-видео', '3D', 'Брендинг', 'Постеры', 'Веб-дизайн', 'Логотипы', 'Айдентика', 'Инфографика'],
+    video: { title: 'Видео', title2: 'и моушн', play: 'Смотреть', close: 'Закрыть видео', intro: 'Рекламные ролики, промо приложений и 3D-анимация: от идеи и генерации до монтажа. Ролики здесь без звука, версии с музыкой пришлю по запросу.' },
     works: { title: 'Избранные', title2: 'работы', kicker: '[ Графический дизайн ]', all: 'Все работы' },
     sites: {
       title: 'Сайты', title2: 'и лендинги', kicker: '[ Лендинги · E-commerce ]', count: '3 проекта · 2026',
@@ -466,13 +538,14 @@ const CONTENT = {
       intro: 'Карточки и инфографика для Wildberries и Ozon: главный слайд, преимущества, размеры, инструкции и предметные карточки, которые быстро объясняют товар.'
     },
     services: {
-      kicker: '[ 01 — 05 ]', title: 'Что я делаю',
+      kicker: '[ 01 — 06 ]', title: 'Что я делаю',
       items: [
-        { n: '01', title: 'Брендинг и айдентика', desc: 'Системы, которые узнают с одного знака.', tags: 'Логотип · Фирстиль · Гайды' },
-        { n: '02', title: 'Постеры и визуалы', desc: 'Плакаты и ключевые визуалы с характером.', tags: 'Постеры · Афиши · Обложки' },
-        { n: '03', title: 'Сайты и лендинги', desc: 'Лендинги и магазины, которые продают.', tags: 'Лендинги · Магазины · Tilda' },
-        { n: '04', title: 'Наружная реклама и печать', desc: 'Форматы, которые видно издалека.', tags: 'Билборды · Афиши · Полиграфия' },
-        { n: '05', title: 'Инфографика для маркетплейсов', desc: 'Карточки, которые быстро объясняют товар.', tags: 'WB · Ozon · Преимущества' }
+        { n: '01', title: 'Видео и моушн', desc: 'Реклама, промо приложений и 3D под ключ.', tags: 'AI · After Effects · Blender' },
+        { n: '02', title: 'Брендинг и айдентика', desc: 'Системы, которые узнают с одного знака.', tags: 'Логотип · Фирстиль · Гайды' },
+        { n: '03', title: 'Постеры и визуалы', desc: 'Плакаты и ключевые визуалы с характером.', tags: 'Постеры · Афиши · Обложки' },
+        { n: '04', title: 'Сайты и лендинги', desc: 'Лендинги и магазины, которые продают.', tags: 'Лендинги · Магазины · Tilda' },
+        { n: '05', title: 'Наружная реклама и печать', desc: 'Форматы, которые видно издалека.', tags: 'Билборды · Афиши · Полиграфия' },
+        { n: '06', title: 'Инфографика для маркетплейсов', desc: 'Карточки, которые быстро объясняют товар.', tags: 'WB · Ozon · Преимущества' }
       ]
     },
     about: {
@@ -495,14 +568,15 @@ const CONTENT = {
   en: {
     menu: 'Menu',
     cs: { back: 'All work', overview: 'Overview', role: 'Role', year: 'Year', cat: 'Category', scope: 'Scope', gallery: 'Collateral gallery', next: 'Next project' },
-    nav: { work: 'Work', posters: 'Posters', sites: 'Sites', cards: 'Infographics', about: 'About', contact: 'Contact' },
+    nav: { video: 'Video', work: 'Work', posters: 'Posters', sites: 'Sites', cards: 'Infographics', about: 'About', contact: 'Contact' },
     hero: {
-      kicker: 'ussu® — graphic & web design', loc: 'Russia · working remotely', avail: 'Available for work',
+      kicker: 'ussu® — motion, AI video & graphic design', loc: 'Georgia · working remotely', avail: 'Available for work',
       l1: 'Design that', l2: 'grabs you', l2b: 'instantly,', l3: 'and holds.',
-      sub: 'Multidisciplinary designer. Brands, posters, identities, outdoor, infographics and websites that work and stick.',
-      cta1: 'See the work', cta2: 'Sites & landings'
+      sub: 'Motion and graphic designer. AI videos, 3D, brands, posters, identities, outdoor, infographics and websites that work and stick.',
+      cta1: 'Watch videos', cta2: 'Graphic work'
     },
-    marquee: ['Branding', 'Posters', 'Web design', 'Logos', 'Identity', 'Infographics'],
+    marquee: ['Motion', 'AI video', '3D', 'Branding', 'Posters', 'Web design', 'Logos', 'Identity', 'Infographics'],
+    video: { title: 'Video', title2: '& motion', play: 'Watch', close: 'Close video', intro: 'Ads, app promos and 3D animation, from idea and generation to the final edit. Videos here are silent; versions with music are available on request.' },
     works: { title: 'Selected', title2: 'work', kicker: '[ Graphic design ]', all: 'All work' },
     sites: {
       title: 'Sites', title2: '& landings', kicker: '[ Landing · E-commerce ]', count: '3 projects · 2026',
@@ -513,13 +587,14 @@ const CONTENT = {
       intro: 'Marketplace cards and infographics for Wildberries and Ozon: hero slides, benefits, sizes, instructions and product cards that explain fast.'
     },
     services: {
-      kicker: '[ 01 — 05 ]', title: 'What I do',
+      kicker: '[ 01 — 06 ]', title: 'What I do',
       items: [
-        { n: '01', title: 'Branding & Identity', desc: 'Systems recognised from a single mark.', tags: 'Logo · System · Guides' },
-        { n: '02', title: 'Posters & Visuals', desc: 'Posters and key visuals with character.', tags: 'Posters · Covers · Campaigns' },
-        { n: '03', title: 'Sites & Landings', desc: 'Landing pages and stores that sell.', tags: 'Landing · Stores · Tilda' },
-        { n: '04', title: 'Outdoor & Print', desc: 'Formats you notice from far away.', tags: 'Billboards · Posters · Print' },
-        { n: '05', title: 'Marketplace infographics', desc: 'Cards that explain the product fast.', tags: 'WB · Ozon · Benefits' }
+        { n: '01', title: 'Video & Motion', desc: 'Ads, app promos and 3D, start to finish.', tags: 'AI · After Effects · Blender' },
+        { n: '02', title: 'Branding & Identity', desc: 'Systems recognised from a single mark.', tags: 'Logo · System · Guides' },
+        { n: '03', title: 'Posters & Visuals', desc: 'Posters and key visuals with character.', tags: 'Posters · Covers · Campaigns' },
+        { n: '04', title: 'Sites & Landings', desc: 'Landing pages and stores that sell.', tags: 'Landing · Stores · Tilda' },
+        { n: '05', title: 'Outdoor & Print', desc: 'Formats you notice from far away.', tags: 'Billboards · Posters · Print' },
+        { n: '06', title: 'Marketplace infographics', desc: 'Cards that explain the product fast.', tags: 'WB · Ozon · Benefits' }
       ]
     },
     about: {
@@ -773,14 +848,24 @@ const CARD_PROJECTS = [
 
 const FILTER_KEYS = ['all', 'brand', 'poster', 'print', 'info'];
 
+const VIDEOS = [
+  { id: 'showreel', dur: '0:30', title: { ru: 'Шоурил', en: 'Showreel' }, cat: { ru: 'AI · 3D · Моушн', en: 'AI · 3D · Motion' },
+    desc: { ru: 'Лучшие кадры за 30 секунд: реклама, промо приложения, 3D и анимация.', en: 'Best shots in 30 seconds: ads, an app promo, 3D and animation.' } },
+  { id: 'grip', dur: '0:25', title: { ru: 'grip, промо приложения', en: 'grip, app promo' }, cat: { ru: 'Моушн · Интерфейс', en: 'Motion · UI' },
+    desc: { ru: 'Дневник грэпплинга: поиск приёма, разбор по шагам, таймер и тренировки через анимацию интерфейса.', en: 'A grappling journal: technique search, step-by-step breakdown, timer and training log told through UI animation.' } },
+  { id: 'ai-ads', dur: '0:30', title: { ru: 'AI-реклама', en: 'AI ads' }, cat: { ru: 'AI-видео · Реклама', en: 'AI video · Ads' },
+    desc: { ru: 'Три рекламных концепта: парфюм, авто и авиакомпания. Идея, генерация, монтаж.', en: 'Three ad concepts: perfume, car and airline. Idea, generation, edit.' } }
+];
+
 class Component extends DCLogic {
-  state = { lang: null, menu: false, page: 'home', work: -1, filter: 'all', lbOpen: false, lbImages: [], lbIndex: 0, lbTitle: '' };
+  state = { lang: null, menu: false, page: 'home', work: -1, filter: 'all', lbOpen: false, lbImages: [], lbIndex: 0, lbTitle: '', video: -1 };
 
   componentDidMount() {
     let saved = null, pg = null;
     try { saved = localStorage.getItem('ussu_lang'); } catch (e) {}
     try { pg = localStorage.getItem('ussu_page'); } catch (e) {}
-    const valid = ['home', 'work', 'site', 'about', 'contact'];
+    const valid = ['home', 'video', 'work', 'site', 'about', 'contact'];
+    if (location.hash === '#video') pg = 'video';
     const savedCards = pg === 'cards';
     this.setState({
       lang: saved || this.props.defaultLang || 'ru',
@@ -788,6 +873,7 @@ class Component extends DCLogic {
       filter: savedCards ? 'info' : this.state.filter
     });
     this._onKey = e => {
+      if (e.key === 'Escape' && this.state.video >= 0) this.setState({ video: -1 });
       if (!this.state.lbOpen) return;
       if (e.key === 'Escape') this.closeLightbox();
       if (e.key === 'ArrowLeft') this.stepLightbox(-1);
@@ -801,7 +887,7 @@ class Component extends DCLogic {
   }
 
   componentDidUpdate() {
-    if (document && document.body) document.body.style.overflow = this.state.menu || this.state.lbOpen ? 'hidden' : '';
+    if (document && document.body) document.body.style.overflow = this.state.menu || this.state.lbOpen || this.state.video >= 0 ? 'hidden' : '';
   }
 
   setLang(l) { try { localStorage.setItem('ussu_lang', l); } catch (e) {} this.setState({ lang: l }); }
@@ -864,6 +950,10 @@ class Component extends DCLogic {
       set: () => this.setState({ filter: k })
     }));
 
+    const videos = VIDEOS.map((v, i) => ({ title: v.title[lang], cat: v.cat[lang], desc: v.desc[lang], dur: v.dur, cls: i === 0 ? 'vfirst' : '',
+      preview: 'video/' + v.id + '-preview.mp4', poster: 'video/' + v.id + '.jpg', open: () => this.setState({ video: i }) }));
+    const vCur = VIDEOS[this.state.video];
+
     const sites = SITES.map((s, i) => ({
       img: s.img, pos: s.pos, bg: s.bg, url: s.url, name: s.name, year: s.year,
       role: s.role[lang], heroH: s.heroH[lang], heroBtn: s.heroBtn[lang],
@@ -908,6 +998,9 @@ class Component extends DCLogic {
 
     return {
       lang, t, works: worksFiltered, featured, filters, filterCount: worksFiltered.length,
+      videos, yes: true, isVideo: page === 'video', videoCls: page === 'video' ? 'act' : '', goVideo: () => this.nav('video'),
+      vOpen: !!vCur, vTitle: vCur ? vCur.title[lang] : '', vSrc: vCur ? 'video/' + vCur.id + '.mp4' : '', vPoster: vCur ? 'video/' + vCur.id + '.jpg' : '',
+      closeVideo: () => this.setState({ video: -1 }),
       sites, sitesTeaser, cardProjects, year: '2026',
       isHome: page === 'home', isWork: page === 'work', isSite: page === 'site',
       isAbout: page === 'about', isCase,
